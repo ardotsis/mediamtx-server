@@ -1,0 +1,24 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: unless-stopped
+
+    ports:
+      # RTMP ingest
+      - "1935:1935/tcp"
+
+      # SRT ingest
+      - "8890:8890/udp"
+
+      # HLS / LL-HLS playback
+      - "8888:8888/tcp"
+
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+
+    security_opt:
+      - no-new-privileges:true
+
+    init: true
+

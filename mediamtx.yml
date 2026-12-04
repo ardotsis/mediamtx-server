@@ -1,0 +1,108 @@
+
+###############################################
+# General
+###############################################
+
+logLevel: info
+logDestinations: [stdout]
+
+###############################################
+# Authentication
+###############################################
+
+authMethod: internal
+
+authInternalUsers:
+  # Public playback.
+  # Anonymous users can read, but cannot publish.
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: read
+        path: live
+
+  # Stream publisher.
+  # Change this password before deployment.
+  - user: publisher
+    pass: CHANGE_THIS_TO_A_LONG_RANDOM_PASSWORD
+    ips: []
+    permissions:
+      - action: publish
+        path: live
+
+###############################################
+# RTMP
+###############################################
+
+rtmp: yes
+rtmpAddress: :1935
+
+###############################################
+# SRT
+###############################################
+
+srt: yes
+srtAddress: :8890
+
+# Minimum transport latency.
+srtMinLatency: 120ms
+
+###############################################
+# HLS / Low-Latency HLS
+###############################################
+
+hls: yes
+hlsAddress: :8888
+
+# LL-HLS variant.
+# Uses fragmented MP4 with partial segments.
+hlsVariant: lowLatency
+
+# Keep seven segments available.
+hlsSegmentCount: 7
+
+# Segment duration.
+hlsSegmentDuration: 1s
+
+# Partial segment duration.
+hlsPartDuration: 200ms
+
+# Prevent excessive segment memory consumption.
+hlsSegmentMaxSize: 50M
+
+# Allow browser-based playback from any origin.
+hlsAllowOrigins:
+  - "*"
+
+# Generate HLS only when a reader requests it.
+hlsAlwaysRemux: no
+
+# Close inactive HLS muxers.
+hlsMuxerCloseAfter: 60s
+
+###############################################
+# Disable unused protocols
+###############################################
+
+rtsp: no
+webrtc: no
+moq: no
+
+###############################################
+# Disable unused management interfaces
+###############################################
+
+api: no
+metrics: no
+pprof: no
+
+###############################################
+# Stream paths
+###############################################
+
+paths:
+  live:
+    source: publisher
+    overridePublisher: no
+
